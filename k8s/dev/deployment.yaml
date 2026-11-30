@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: projeto-argocd
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: projeto-argocd
+  
+  template:
+    metadata:
+      labels:
+        app: projeto-argocd
+    
+  spec:
+    containers:
+        - name: container-app-exemplo
+          image: ghcr.io/ntanmalta/projeto-argocd:v1
+          ports:
+            - containerPort: 80
